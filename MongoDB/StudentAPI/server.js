@@ -43,6 +43,6 @@ app.delete('/students/:id', async (req, res) => {
 });
 
 // Start Server
-app.listen(5000, () => {
-    console.log("Server Started");
+app.listen(5011, () => {
+    console.log("Server running at http://localhost:5011");
 });

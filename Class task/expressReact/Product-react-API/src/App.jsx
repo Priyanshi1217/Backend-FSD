@@ -12,7 +12,7 @@ function App() {
   const getProducts = async () => {
 
     const response = await fetch(
-      "http://localhost:5000/api/products"
+      "http://localhost:5009/api/products"
     );
 
     const data = await response.json();
@@ -37,7 +37,7 @@ function App() {
       category: category
     };
 
-    await fetch("http://localhost:5000/api/products", {
+    await fetch("http://localhost:5009/api/products", {
       method: "POST",
 
       headers: {
@@ -61,7 +61,7 @@ function App() {
   const deleteProduct = async (id) => {
 
     await fetch(
-      `http://localhost:5000/api/products/${id}`,
+      `http://localhost:5009/api/products/${id}`,
       {
         method: "DELETE"
       }

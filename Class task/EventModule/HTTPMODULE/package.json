@@ -1,0 +1,10 @@
+{
+  "name": "http-module",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "myserver.js",
+  "scripts": {
+    "start": "node myserver.js"
+  }
+}

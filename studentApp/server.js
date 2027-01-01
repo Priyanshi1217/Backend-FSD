@@ -12,15 +12,16 @@ mongoose.connect('mongodb://localhost:27017/studentApp').then(() => {
 
 const studentSchema = new mongoose.Schema({
     name: String,
+    email: String,
     rollno: Number,
     branch: String
 });
 // create model for student form
-const student = mongoose.model("Student", studentSchema);
+const Student = mongoose.model("Student", studentSchema);
 // display html form
 const path=require("path");
 app.get("/",(req,res)=>{
-    res.sendFile(path.join(__dirname,"index.html"));
+    res.sendFile(path.join(__dirname,"public","index.html"));
 });
 // store student data
 app.post("/addStudent",async(req,res)=>{

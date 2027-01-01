@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus Requests</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+        label { display: block; margin-bottom: 0.75rem; }
+        input, select, textarea { display: block; width: 100%; box-sizing: border-box; padding: 0.5rem; font: inherit; }
+        button { padding: 0.5rem 1rem; font: inherit; cursor: pointer; }
+        li { margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <h1>Campus Requests</h1>
+
+    <form id="form">
+        <label>Name <input name="name" required></label>
+        <label>Email <input type="email" name="email" required></label>
+        <label>Category <input name="category" required></label>
+        <label>Description <textarea name="description" rows="3" required></textarea></label>
+        <label>Priority
+            <select name="priority">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+            </select>
+        </label>
+        <button type="submit">Submit request</button>
+    </form>
+
+    <p id="message" role="status"></p>
+
+    <h2>Requests</h2>
+    <ul id="list"></ul>
+
+    <script>
+        const form = document.getElementById("form");
+        const list = document.getElementById("list");
+        const message = document.getElementById("message");
+
+        const send = async (url, options) => {
+            const response = await fetch(url, options);
+            if (!response.ok) throw new Error("Request failed");
+            return response.json();
+        };
+
+        const showRequests = async () => {
+            const requests = await send("/api/requests");
+            list.replaceChildren(...requests.map((request) => {
+                const item = document.createElement("li");
+                const remove = document.createElement("button");
+                remove.textContent = "Delete";
+                remove.onclick = () => run(async () => {
+                    await send(`/api/requests/${request.id}`, { method: "DELETE" });
+                    await showRequests();
+                    message.textContent = "Request deleted.";
+                });
+                // textContent keeps whatever people type from running as HTML
+                const text = document.createElement("div");
+                text.textContent = `${request.category}: ${request.description} (${request.priority}, ${request.status}), from ${request.name}`;
+                item.append(text, remove);
+                return item;
+            }));
+            if (requests.length === 0) list.textContent = "No requests yet.";
+        };
+
+        const run = (action) => action().catch(() => {
+            message.textContent = "Something went wrong. Check that the server is running and try again.";
+        });
+
+        form.onsubmit = (event) => {
+            event.preventDefault();
+            run(async () => {
+                await send("/api/requests", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(Object.fromEntries(new FormData(form))),
+                });
+                form.reset();
+                await showRequests();
+                message.textContent = "Request submitted.";
+            });
+        };
+
+        run(showRequests);
+    </script>
+</body>
+</html>
