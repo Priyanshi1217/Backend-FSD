@@ -1,0 +1,8 @@
+# FSDCSE21BACKEND
+
+Full Stack Development (backend) training work by Himanshu Singh, CSE-21.
+
+- [`FSD-WORKSHOP/`](FSD-WORKSHOP): workshop experiments, assignments and the final MERN project
+- [`Project/`](Project): final project ([live site](https://app-production-93c11668.up.railway.app))
+- [`FSD-WORKSHOP/Project/student-management-system`](FSD-WORKSHOP/Project/student-management-system): workshop experiment 12
+- [`CLASSWORK/`](CLASSWORK): daily classwork and earlier assignments
